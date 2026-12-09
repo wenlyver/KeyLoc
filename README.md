@@ -7,6 +7,8 @@ as landmarks, it builds landmarks from the SuperPoint keypoints of the training 
 with the depth of the map, associated across views, refined by Gauss-Newton and filtered by a depth check. At query
 time, a pose is estimated by top-1 descriptor matching and PnP-RANSAC, without rendering.
 
+![KeyLoc overview](assets/pipeline.png)
+
 ## Installation
 
 Tested with Python 3.11, CUDA 12.1, PyTorch 2.4.1 and torchvision 0.19.1.
