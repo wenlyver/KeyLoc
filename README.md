@@ -18,7 +18,7 @@ git clone https://github.com/wenlyver/KeyLoc.git && cd KeyLoc
 conda create -n keyloc python=3.11 -y && conda activate keyloc
 pip install torch==2.4.1 torchvision==0.19.1 --index-url https://download.pytorch.org/whl/cu121
 pip install -r requirements.txt
-pip install git+https://gitlab.inria.fr/bkerbl/simple-knn.git
+pip install --no-build-isolation git+https://gitlab.inria.fr/bkerbl/simple-knn.git   # needs nvcc
 bash scripts/download_weights.sh          # SuperPoint weights (Magic Leap, non-commercial use only)
 ```
 
@@ -70,7 +70,7 @@ to the repository root, so run it from there. We used detectron2 0.6 and Mask2Fo
 environment above:
 
 ```bash
-pip install 'git+https://github.com/facebookresearch/detectron2.git'
+pip install --no-build-isolation 'git+https://github.com/facebookresearch/detectron2.git'
 git clone https://github.com/facebookresearch/Mask2Former.git submodules/Mask2Former
 pip install -r submodules/Mask2Former/requirements.txt
 (cd submodules/Mask2Former/mask2former/modeling/pixel_decoder/ops && sh make.sh)   # CUDA op, needs nvcc
