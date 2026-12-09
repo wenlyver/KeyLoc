@@ -1,0 +1,12 @@
+# Tested with Python 3.11, CUDA 12.1, torch 2.4.1 / torchvision 0.19.1 (install them first, for your CUDA version).
+gsplat==1.4.0            # median-depth computation relies on its 1.4.0 rasterization API
+poselib==2.0.4
+numpy<2
+opencv-python
+Pillow
+plyfile
+PyYAML
+tqdm
+tensorboard              # optional, training logs
+# simple-knn (Inria, Gaussian-Splatting license), used to initialise the Gaussian scales during training:
+#   pip install git+https://gitlab.inria.fr/bkerbl/simple-knn.git

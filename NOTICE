@@ -1,0 +1,27 @@
+Third-party code and licenses
+=============================
+
+KeyLoc code (MIT, see LICENSE):
+  keyloc/, build_landmarks.py, localize.py, datasets/prepare_pgt.py, datasets/prepare_indoor6.py, scripts/
+
+3D Gaussian Splatting (Inria and MPII), Gaussian-Splatting License, non-commercial research and evaluation use only
+(LICENSES/Gaussian-Splatting_LICENSE.md). Files carrying the Inria copyright header, modified by STDLoc and by KeyLoc:
+  arguments/__init__.py, gaussian_renderer/__init__.py, scene/__init__.py, scene/cameras.py, scene/colmap_loader.py,
+  scene/dataset_readers.py, scene/gaussian_model.py, train.py, utils/camera_utils.py, utils/general_utils.py,
+  utils/graphics_utils.py, utils/image_utils.py, utils/loss_utils.py, utils/system_utils.py
+  The simple-knn extension used by scene/gaussian_model.py (installed separately) is under the same license.
+
+STDLoc (ZJU3DV), MIT License (LICENSES/STDLoc_LICENSE), https://github.com/zju3dv/STDLoc:
+  utils/pose_utils.py; the Cambridge preprocessing datasets/preprocess.py; topk_match and get_intrinsic in
+  keyloc/localize.py; the modifications of the 3DGS files above.
+
+hloc (Paul-Edouard Sarlin), Apache License 2.0, https://github.com/cvg/Hierarchical-Localization:
+  datasets/colmap_from_nvm.py (via STDLoc).
+
+PlenOctree, BSD 2-Clause License (text in the file header):
+  utils/sh_utils.py
+
+SuperPoint (Magic Leap), https://github.com/magicleap/SuperGluePretrainedNetwork:
+  encoders/superpoint.py implements the SuperPoint network; the pretrained weights, downloaded by
+  scripts/download_weights.sh and not included here, are under the Magic Leap license, non-commercial use only.
+  The sparse detection follows LightGlue (https://github.com/cvg/LightGlue, Apache License 2.0).
