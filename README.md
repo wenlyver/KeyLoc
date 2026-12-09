@@ -12,7 +12,7 @@ time, a pose is estimated by top-1 descriptor matching and PnP-RANSAC, without r
 Tested with Python 3.11, CUDA 12.1, PyTorch 2.4.1 and torchvision 0.19.1.
 
 ```bash
-git clone <this repository> KeyLoc && cd KeyLoc
+git clone https://github.com/wenlyver/KeyLoc.git && cd KeyLoc
 conda create -n keyloc python=3.11 -y && conda activate keyloc
 pip install torch==2.4.1 torchvision==0.19.1 --index-url https://download.pytorch.org/whl/cu121
 pip install -r requirements.txt
@@ -56,10 +56,26 @@ python datasets/prepare_pgt.py --dataset 12scenes --raw datasets/12scenes \
 ```
 
 **Cambridge Landmarks** uses the original ground truth and the preprocessing of
-[STDLoc](https://github.com/zju3dv/STDLoc): the NVM model is converted to COLMAP, the images are equalized with CLAHE,
-and moving objects and the sky are masked with [Mask2Former](https://github.com/facebookresearch/Mask2Former) in the
-training images (`processed/` with the CLAHE images and `masks.pkl`). Mask2Former is needed only for this step; see
-the STDLoc README for its installation and the Swin-L panoptic model.
+[STDLoc](https://github.com/zju3dv/STDLoc): the NVM model is converted to COLMAP, the images are undistorted and
+equalized with CLAHE (`processed/`), and moving objects and the sky are segmented with
+[Mask2Former](https://github.com/facebookresearch/Mask2Former) (Swin-L, COCO panoptic) into `processed/masks.pkl`.
+The masks are used on the training images only: they exclude masked pixels from the 3DGS training loss
+(`train.py --images processed` reads `processed/masks.pkl` automatically) and masked keypoints from landmark construction (`build_landmarks.py --masks`). Query images
+use CLAHE without masks.
+
+Mask2Former is needed only for this step. `datasets/preprocess.py` loads it from `submodules/Mask2Former`, relative
+to the repository root, so run it from there. We used detectron2 0.6 and Mask2Former at commit `9b0651c`, in the
+environment above:
+
+```bash
+pip install 'git+https://github.com/facebookresearch/detectron2.git'
+git clone https://github.com/facebookresearch/Mask2Former.git submodules/Mask2Former
+pip install -r submodules/Mask2Former/requirements.txt
+(cd submodules/Mask2Former/mask2former/modeling/pixel_decoder/ops && sh make.sh)   # CUDA op, needs nvcc
+wget -P submodules/Mask2Former https://dl.fbaipublicfiles.com/maskformer/mask2former/coco/panoptic/maskformer2_swin_large_IN21k_384_bs16_100ep/model_final_f07440.pkl
+```
+
+Then prepare the five scenes:
 
 ```bash
 scenes=(KingsCollege OldHospital StMarysChurch ShopFacade GreatCourt); ids=(251342 251340 251294 251336 251291)
